@@ -12,14 +12,27 @@ spec:
   # These parameters are used to generate the input form in the frontend, and are
   # used to gather input data for the execution of the template.
   parameters:
+    - title: Demo
+      properties:
+        environment:
+          title: Select Cluster Environment
+          description: The environment to deploy to
+          enviornmentOptions:
+            - dev
+            - staging
+            - prod
+          default: dev
+          ui:field: EnvironmentSelector
+          'ui:options':
+            noValidate: true
     - title: Fill in some steps
       required:
         - name
       properties:
         name:
-          title: Name
+          title: Name Env
           type: string
-          description: Unique name of the component
+          description: sUnique name of the componssssent
           ui:autofocus: true
           ui:options:
             rows: 5

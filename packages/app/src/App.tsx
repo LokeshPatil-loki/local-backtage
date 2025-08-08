@@ -35,6 +35,10 @@ import { AppRouter, FlatRoutes } from '@backstage/core-app-api';
 import { CatalogGraphPage } from '@backstage/plugin-catalog-graph';
 import { RequirePermission } from '@backstage/plugin-permission-react';
 import { catalogEntityCreatePermission } from '@backstage/plugin-catalog-common/alpha';
+import { ScaffolderFieldExtensions } from '@backstage/plugin-scaffolder-react';
+import { ValidateKebabCaseFieldExtension } from './scafolder/ValidateKebabCase';
+import { EnvironmentSelectorFieldExtension } from './scafolder/EnvironmentSelector';
+import React from 'react';
 
 const app = createApp({
   apis,
@@ -79,7 +83,12 @@ const routes = (
         <ReportIssue />
       </TechDocsAddons>
     </Route>
-    <Route path="/create" element={<ScaffolderPage />} />
+    <Route path="/create" element={<ScaffolderPage />} >
+      <ScaffolderFieldExtensions>
+        <ValidateKebabCaseFieldExtension />
+        <EnvironmentSelectorFieldExtension />
+      </ScaffolderFieldExtensions>
+    </Route>
     <Route path="/api-docs" element={<ApiExplorerPage />} />
     <Route
       path="/catalog-import"
@@ -96,7 +105,6 @@ const routes = (
     <Route path="/catalog-graph" element={<CatalogGraphPage />} />
   </FlatRoutes>
 );
-
 export default app.createRoot(
   <>
     <AlertDisplay />
